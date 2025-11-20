@@ -1,0 +1,131 @@
+### GET root of Spring Data REST
+GET http://localhost:8080/api
+
+###
+
+### 1. LOCATION – lista wszystkich lokalizacji (GET)
+GET http://localhost:8080/api/locations
+
+###
+
+### 2. LOCATION – dodanie nowej lokalizacji (POST)
+POST http://localhost:8080/api/locations
+Content-Type: application/json
+
+{
+  "city": "Szczecin",
+  "country": "Poland"
+}
+
+###
+
+### 3. LOCATION – dodanie drugiej lokalizacji (POST)
+POST http://localhost:8080/api/locations
+Content-Type: application/json
+
+{
+  "city": "Berlin",
+  "country": "Germany"
+}
+
+###
+
+### 4. LOCATION – pobranie lokalizacji o ID 1 (GET)
+GET http://localhost:8080/api/locations/1
+
+###
+
+### 5. LOCATION – aktualizacja lokalizacji (PUT)
+PUT http://localhost:8080/api/locations/1
+Content-Type: application/json
+
+{
+  "city": "Szczecin",
+  "country": "Poland-Updated"
+}
+
+###
+
+### 6. LOCATION – częściowa aktualizacja (PATCH)
+PATCH http://localhost:8080/api/locations/1
+Content-Type: application/json
+
+{
+  "country": "Poland"
+}
+
+###
+
+### 7. LOCATION – usunięcie lokalizacji (DELETE)
+DELETE http://localhost:8080/api/locations/2
+
+###
+
+### 8. LOCATION – wywołanie metody search: findByCountryIgnoreCase (paginacja)
+GET http://localhost:8080/api/locations/search/findByCountryIgnoreCase?country=Poland&page=0&size=5
+
+###
+
+### 9. LOCATION – wywołanie metody search: findByCityIgnoreCase
+GET http://localhost:8080/api/locations/search/findByCityIgnoreCase?city=Szczecin
+
+###
+
+### 10. METEO – lista wszystkich danych pogodowych (GET)
+GET http://localhost:8080/api/meteo
+
+###
+
+### 11. METEO – dodanie nowej danej pogodowej (POST)
+# Uwaga: location musi wskazywać na istniejącą lokalizację, np. /api/locations/1
+POST http://localhost:8080/api/meteo
+Content-Type: application/json
+
+{
+  "date": "2025-01-01",
+  "temperature": 5.5,
+  "description": "Cloudy",
+  "location": "http://localhost:8080/api/locations/1"
+}
+
+###
+
+### 12. METEO – dodanie kolejnej danej pogodowej (POST)
+POST http://localhost:8080/api/meteo
+Content-Type: application/json
+
+{
+  "date": "2025-01-02",
+  "temperature": -1.0,
+  "description": "Snow",
+  "location": "http://localhost:8080/api/locations/1"
+}
+
+###
+
+### 13. METEO – pobranie konkretnej danej pogodowej (GET)
+GET http://localhost:8080/api/meteo/1
+
+###
+
+### 14. METEO – aktualizacja (PUT)
+PUT http://localhost:8080/api/meteo/1
+Content-Type: application/json
+
+{
+  "date": "2025-01-01",
+  "temperature": 6.0,
+  "description": "Cloudy but warmer",
+  "location": "http://localhost:8080/api/locations/1"
+}
+
+###
+
+### 15. METEO – usunięcie wpisu (DELETE)
+DELETE http://localhost:8080/api/meteo/2
+
+###
+
+### 16. METEO – search: findByDateGreaterThanEqualAndLocation (z paginacją)
+# Zakładamy, że w bazie jest lokalizacja 1 oraz dane meteo powiązane
+GET http://localhost:8080/api/meteo/search/findByDateGreaterThanEqualAndLocation?date=2025-01-01&location=http://localhost:8080/api/locations/1&page=0&size=10
